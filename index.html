@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Note Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-container">
+        <header class="header">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                <h1>Quick Notes <span>✍️</span></h1>
+                <p class="subtitle">Capture your thoughts. Keep them close.</p>
+            </div>
+            <div class="note-count" aria-live="polite">
+                <strong id="noteCount">0</strong>
+                <span>saved notes</span>
+            </div>
+        </header>
+
+        <section class="composer card">
+            <div class="section-heading">
+                <div>
+                    <h2>Write a note</h2>
+                    <p>What's on your mind?</p>
+                </div>
+                <span class="pencil-icon" aria-hidden="true">📝</span>
+            </div>
+
+            <label class="sr-only" for="noteInput">Your note</label>
+            <textarea id="noteInput" maxlength="5000"
+                placeholder="Type your note here..." rows="5"></textarea>
+
+            <div class="composer-footer">
+                <span id="charCount">0 / 5000</span>
+                <button id="saveButton" type="button">＋ Save Note</button>
+            </div>
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="saved-section">
+            <div class="section-heading saved-heading">
+                <div>
+                    <h2>Your saved notes</h2>
+                    <p>All your notes, in one place.</p>
+                </div>
+            </div>
+            <div id="notesList" class="notes-grid" aria-live="polite">
+                <p class="loading">Loading your notes...</p>
+            </div>
+        </section>
+
+        <footer>Made for your thoughts, big and small.</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
